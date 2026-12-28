@@ -21,7 +21,7 @@ const Login = () => {
         {/* White card inside */}
         <div className="mx-auto max-w-md rounded-md bg-white px-6 py-7 shadow-md">
           <h1 className="mb-5 text-left text-xl font-bold text-gray-900">
-            User Login
+            Welcome back
           </h1>
           <form onSubmit={formSubmitHandler} className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
