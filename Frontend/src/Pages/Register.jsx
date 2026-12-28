@@ -9,7 +9,7 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [disasterType, setDisasterType] = useState("");
+  const [role, setRole] = useState("");
 
   // Password visibility states
   const [showPassword, setShowPassword] = useState(false);
@@ -28,7 +28,8 @@ const Register = () => {
       alert("Password must be at least 8 characters long!");
       return;
     }
-//Regex
+
+    // Password validation using Regex
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
@@ -150,23 +151,24 @@ const Register = () => {
               </div>
             </div>
 
-            {/* Disaster Type */}
+            {/* User Role */}
             <div className="flex flex-col gap-1">
               <label className="text-xs font-medium text-gray-700">
-                Disaster Type
+                User Role
               </label>
 
               <select
-                value={disasterType}
-                onChange={(e) => setDisasterType(e.target.value)}
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
                 required
                 className="w-full rounded border border-gray-400 bg-white px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#288f80] focus:ring-1 focus:ring-[#288f80]"
               >
-                <option value="">Select Disaster Type</option>
-                <option value="flood">Flood</option>
-                <option value="earthquake">Earthquake</option>
-                <option value="landslide">Landslide</option>
-                <option value="fire">Fire</option>
+                <option value="">Select Your Role</option>
+                <option value="admin">Admin</option>
+                <option value="donor">Donor</option>
+                <option value="relief-organization">Relief Organization</option>
+                <option value="volunteer">Volunteer</option>
+                <option value="affected-person">Affected Person</option>
               </select>
             </div>
 
