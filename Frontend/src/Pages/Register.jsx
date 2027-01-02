@@ -14,9 +14,10 @@ const Register = () => {
   // Password visibility states
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   // Form submission handler
-  const formSubmitHandler = (e) => {
+  const formSubmitHandler = async (e) => {
     e.preventDefault();
 
     if (password !== confirmPassword) {
@@ -39,9 +40,37 @@ const Register = () => {
       );
       return;
     }
+    //For backend implementation
 
-    alert("Registered successfully!");
-    navigate("/login");
+    try {
+      setLoading(true);
+      const response = await fetch("http://localhost:3000/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password,
+          role,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || "Registration failed");
+        return;
+      }
+
+      alert(data.message || "Registered successfully!");
+      navigate("/login");
+    } catch (error) {
+      alert("Unable to connect to the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,7 +84,7 @@ const Register = () => {
           </h1>
 
           <p className="mb-5 text-xs text-gray-500">
-            Join as a donor, volunteer or relief organisation
+            Register to support disaster relief operations
           </p>
 
           <form onSubmit={formSubmitHandler} className="flex flex-col gap-3">
@@ -167,7 +196,6 @@ const Register = () => {
                 <option value="admin">Admin</option>
                 <option value="donor">Donor</option>
                 <option value="relief-organization">Relief Organization</option>
-                <option value="volunteer">Volunteer</option>
                 <option value="affected-person">Affected Person</option>
               </select>
             </div>
@@ -176,9 +204,10 @@ const Register = () => {
             <div className="mt-2 flex items-center gap-2">
               <button
                 type="submit"
-                className="cursor-pointer rounded bg-black px-5 py-2 text-xs font-semibold text-white transition hover:bg-gray-800"
+                disabled={loading}
+                className="cursor-pointer rounded bg-black px-5 py-2 text-xs font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Register
+                {loading ? "Registering..." : "Register"}
               </button>
 
               <button
